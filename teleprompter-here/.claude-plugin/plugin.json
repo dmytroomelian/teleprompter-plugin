@@ -1,8 +1,8 @@
 {
   "name": "teleprompter-here",
-  "displayName": "Teleprompter",
-  "version": "1.0.0",
-  "description": "A teleprompter that follows your voice. Write a script, fit it to a time, then read it aloud while the text keeps pace and waits when you pause.",
+  "displayName": "Teleprompter.here",
+  "version": "1.1.0",
+  "description": "A teleprompter in your chat. Read with your voice or at a set speed, adjust speed, text size and width, and edit and manage your scripts.",
   "author": {
     "name": "Teleprompter.here",
     "email": "support@teleprompter.here",
@@ -12,12 +12,13 @@
   "license": "MIT",
   "keywords": [
     "teleprompter",
+    "autocue",
+    "scripts",
+    "script editor",
     "voice",
-    "script",
     "speech",
     "video",
-    "presentation",
-    "rehearse"
+    "presentation"
   ],
   "privacyPolicyUrl": "https://teleprompter.here/privacy",
   "icon": "./.claude-plugin/icon.png",

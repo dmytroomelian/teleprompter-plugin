@@ -1,6 +1,6 @@
 # Teleprompter.here plugin
 
-A teleprompter that follows your voice, for Claude, ChatGPT, Claude Code and Codex. It also helps you write scripts and fit them to a time.
+A teleprompter in your chat, for Claude, ChatGPT, Claude Code and Codex. Read with your voice or at a set speed, adjust speed, text size and width, and edit and manage your scripts.
 
 The plugin is in [`teleprompter-here`](teleprompter-here). Its [README](teleprompter-here/README.md) says what it does, what it runs and what it sends.
 

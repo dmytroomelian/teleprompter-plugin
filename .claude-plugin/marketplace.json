@@ -1,6 +1,6 @@
 {
   "name": "teleprompter-here",
-  "description": "A teleprompter that follows your voice.",
+  "description": "A teleprompter in your chat.",
   "owner": {
     "name": "Teleprompter.here",
     "email": "support@teleprompter.here",
@@ -10,7 +10,7 @@
     {
       "name": "teleprompter-here",
       "source": "./teleprompter-here",
-      "description": "A teleprompter that follows your voice. Write a script, fit it to a time, then read it aloud while the text keeps pace and waits when you pause.",
+      "description": "A teleprompter in your chat. Read with your voice or at a set speed, adjust speed, text size and width, and edit and manage your scripts.",
       "category": "productivity"
     }
   ]

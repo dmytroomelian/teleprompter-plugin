@@ -1,6 +1,6 @@
 ---
 name: write-teleprompter-script
-description: Writes or rewrites text as a script to read aloud, and measures how long it takes to say. Use when the user asks for a teleprompter script or a video, talk or speech script they will read out, asks how long a script takes to read aloud, or wants a script cut or extended to a number of seconds or minutes.
+description: Writes, edits and times scripts for the teleprompter. Use when the user asks for a teleprompter script or a video, talk or speech script they will read out, wants one edited, asks how long a script takes to read aloud, or wants a script cut or extended to a number of seconds or minutes.
 ---
 
 # Write a script to read aloud

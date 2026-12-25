@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "teleprompter-here",
-  "version": "1.0.0",
-  "description": "A teleprompter that follows your voice. Write a script, fit it to a time, then read it aloud while the text keeps pace and waits when you pause.",
+  "version": "1.1.0",
+  "description": "A teleprompter in your chat. Read with your voice or at a set speed, adjust speed, text size and width, and edit and manage your scripts.",
   "author": {
     "name": "Teleprompter.here",
     "email": "support@teleprompter.here",
@@ -12,33 +12,36 @@
   "license": "MIT",
   "keywords": [
     "teleprompter",
+    "autocue",
+    "scripts",
+    "script editor",
     "voice",
-    "script",
     "speech",
     "video",
-    "presentation",
-    "rehearse"
+    "presentation"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Teleprompter.here",
-        "shortDescription": "Text that follows your voice",
-        "longDescription": "Read a script aloud and the text keeps up with you. The teleprompter opens in the conversation, listens as you read, highlights the word you are on and waits when you pause. Skip a line, repeat one or slow down, and it finds you again. Tap any word to jump to it.\n\nNo script yet? Turn notes, an outline or a draft into words that sound natural when you say them, fitted to the length you need.\n\nThe sound is processed on your device and is not recorded or sent. If the app you are in keeps the microphone off, one button opens the same teleprompter in your browser. You can also mirror the text for teleprompter glass, change its size, or let it scroll at a steady pace.\n\nVoice following works best in English. Scripts in other writing systems scroll at a steady pace.",
+        "shortDescription": "A teleprompter in your chat",
+        "longDescription": "Open any script in a teleprompter, right in the conversation.\n\nRead. The text follows your voice and waits when you pause, or scrolls at a steady speed. Tap any word to start from there. You can see how much time is left and how fast you speak.\n\nAdjust. Set the scrolling speed, text size and text width with sliders. Mirror the text for teleprompter glass, or go full screen.\n\nEdit. Change the script in place. The word count and reading time update as you type. ChatGPT sees your new version, so you can ask for the next change in the conversation.\n\nManage. Scripts you open are saved on your device. Open, rename, duplicate or delete them, or start a new one.\n\nNeed a script? Ask for one and say how long it should be.\n\nYour voice is processed on your device and is not recorded or sent. If the app you are in keeps the microphone off, one button opens the same teleprompter in your browser. Voice following works best in English. Scripts in other writing systems scroll at a steady speed.",
         "developerName": "Teleprompter.here",
         "category": "Productivity",
         "capabilities": [
-          "Follow your voice as you read",
-          "Write scripts to read aloud",
+          "Scroll with your voice or at a set speed",
+          "Adjust speed, text size and width",
+          "Edit scripts",
+          "Save and manage scripts",
           "Fit a script to a time"
         ],
         "websiteURL": "https://teleprompter.here",
         "supportURL": "https://teleprompter.here/support",
         "privacyPolicyURL": "https://teleprompter.here/privacy",
         "defaultPrompt": [
-          "Open this script in the teleprompter so I can read it aloud.",
-          "Turn my notes into a 60-second script, then open it in the teleprompter.",
-          "How long will this script take to read out loud?"
+          "Open this script in the teleprompter.",
+          "Write a 60-second script and open it in the teleprompter.",
+          "Open my script with bigger text, scrolling at 120 words a minute."
         ],
         "brandColor": "#07110E",
         "brandColorDark": "#6BF1A5",
@@ -47,9 +50,10 @@
         "termsOfServiceURL": "https://teleprompter.here/terms"
       },
       "publication": {
-        "release_notes": "First version: a teleprompter that follows the reader's voice, and help writing scripts to a set length."
+        "release_notes": "First version: a teleprompter that follows your voice or scrolls at a set speed, with controls for speed, text size and width, a script editor and saved scripts."
       },
       "review": {
+        "demo_recording_url": "https://teleprompter.here/demo.mp4",
         "test_cases": {
           "positive": [
             {
@@ -62,13 +66,13 @@
               "description": "Write a timed script, then open it",
               "prompt": "Write a 30-second script to introduce a neighborhood book club that meets on Tuesdays at the library, then open it in the teleprompter.",
               "tools_triggered": "measure_script, open_teleprompter",
-              "expected_behavior": "A natural script of about 70 words that uses only the facts given, timed with measure_script, then a teleprompter panel showing that script."
+              "expected_behavior": "A natural script of about 70 words that uses only the facts given, timed with measure_script, then a teleprompter panel showing that script and its reading time."
             },
             {
-              "description": "Use the reader's pace",
-              "prompt": "I read at 120 words a minute. Open this in the teleprompter with the title Welcome: Thank you for coming tonight. Dinner starts at seven, and the music starts right after.",
+              "description": "Set the speed and text size from the chat",
+              "prompt": "Open this in the teleprompter with bigger text, scrolling at 120 words a minute, with the title Welcome: Thank you for coming tonight. Dinner starts at seven, and the music starts right after.",
               "tools_triggered": "open_teleprompter",
-              "expected_behavior": "The panel opens with the script. The time estimate uses 120 words a minute, and \"Steady scroll\" shows 120 words/min."
+              "expected_behavior": "The panel opens with \"Steady\" selected, Speed at 120 words/min and Text size above 100%. Press \"Start scrolling\": after a three-second countdown the text scrolls. Moving the Speed, Text size and Text width sliders changes the text right away."
             },
             {
               "description": "Time a script without opening it",
@@ -77,10 +81,10 @@
               "expected_behavior": "Answers in text: 9 words, about 5 seconds. The cues in brackets are not counted, and [pause] adds one second. The teleprompter does not open."
             },
             {
-              "description": "Another writing system",
-              "prompt": "Open this in the teleprompter: Добрий день. Сьогодні ми говоримо про голос.",
+              "description": "Edit and manage scripts in the panel",
+              "prompt": "Open this in the teleprompter: Good evening. Our bakery opens on Friday at eight. Come early for warm bread.",
               "tools_triggered": "open_teleprompter",
-              "expected_behavior": "The panel shows the text and explains that listening does not work for this alphabet yet. It offers \"Steady scroll\", which moves the text after a three-second countdown."
+              "expected_behavior": "The panel opens. In the Edit tab, change \"Friday\" to \"Saturday\" and press \"Read it\": the teleprompter shows the new text. The Scripts tab lists the script, where it can be opened, duplicated or deleted. Then ask \"Make my edited version shorter\": the answer uses \"Saturday\"."
             }
           ],
           "negative": [
