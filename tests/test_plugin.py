@@ -55,7 +55,7 @@ class Plugin(unittest.TestCase):
             out = Path(folder) / "p.zip"
             subprocess.run(["sh", str(REPO / "openai/pack.sh"), str(out)], check=True)
             names = set(zipfile.ZipFile(out).namelist())
-        self.assertEqual(names, {"plugin.json", "mcp.json", "README.md", "LICENSE", "assets/icon.png", "skills/open-teleprompter/SKILL.md", "skills/write-teleprompter-script/SKILL.md"})
+        self.assertEqual(names, {"plugin.json", "mcp.json", "LICENSE", "assets/icon.png", "skills/open-teleprompter/SKILL.md", "skills/write-teleprompter-script/SKILL.md"})
 
 
 if __name__ == "__main__":
