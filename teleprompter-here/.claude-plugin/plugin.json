@@ -1,6 +1,6 @@
 {
   "name": "teleprompter-here",
-  "displayName": "Teleprompter.here",
+  "displayName": "Teleprompter",
   "version": "1.0.0",
   "description": "A teleprompter that follows your voice. Write a script, fit it to a time, then read it aloud while the text keeps pace and waits when you pause.",
   "author": {
@@ -19,5 +19,6 @@
     "presentation",
     "rehearse"
   ],
-  "privacyPolicyUrl": "https://teleprompter.here/privacy"
+  "privacyPolicyUrl": "https://teleprompter.here/privacy",
+  "icon": "./.claude-plugin/icon.png"
 }

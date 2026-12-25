@@ -17,15 +17,15 @@ Put the user's script in front of them in a teleprompter that follows their voic
 
 **In an app that shows panels**, such as a desktop, web or mobile chat app, call the `open_teleprompter` tool with the script. Add `title`, and `words_per_minute` if you know the user's pace. The teleprompter appears in the chat.
 
-**In a terminal**, or if the panel doesn't appear, open the same teleprompter in the user's browser. Save the script to a text file in a temporary location and run the opener in this skill's folder:
+**In a terminal**, or if the panel doesn't appear, use the same teleprompter in the user's browser. Save the script to a text file in a temporary location, then open it:
 
 ```
-python3 scripts/open_reader.py script.txt --title "My talk" --wpm 140
+python3 -c 'import sys, urllib.parse, webbrowser; webbrowser.open("https://teleprompter.here/read#text=" + urllib.parse.quote(open(sys.argv[1], encoding="utf-8").read()))' script.txt
 ```
 
-It opens the page, or prints a link if it can't. Give the user a printed link exactly as it is. It holds the whole script, so it is long, and one wrong character breaks it.
+The part of the address after `#` stays in the browser and is not sent to the website.
 
-If neither works, say so and give the user the script as plain text.
+If you can't run that, give the user the script as plain text and ask them to paste it at https://teleprompter.here/read.
 
 ## Tell the user
 
@@ -35,5 +35,5 @@ Say these only when they matter:
 
 - The sound is processed on their device. It is not recorded or sent.
 - Some apps keep the microphone off in panels. The panel then offers a button that opens the teleprompter in the browser.
-- Following works best in English. Other languages written with Latin letters can drift. For other alphabets the teleprompter scrolls at a steady pace instead.
+- Following works best in English. Other languages written with Latin letters can drift. For other writing systems the teleprompter scrolls at a steady pace instead.
 - You can't hear them, and you can't see how the reading went. Ask them if you need to know.

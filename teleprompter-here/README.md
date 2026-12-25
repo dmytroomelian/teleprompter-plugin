@@ -1,4 +1,4 @@
-# Teleprompter.here
+# Teleprompter
 
 A teleprompter that follows your voice, inside your AI assistant. Read your script aloud and the text keeps pace with you. Stop, and it waits.
 
@@ -37,7 +37,7 @@ codex plugin add teleprompter-here@teleprompter-here
 | Apps that keep the microphone off in panels | The teleprompter in the conversation, with a button that opens it in your browser to listen |
 | Terminals, such as Claude Code or the Codex CLI | The teleprompter in your browser |
 
-Voice following works best in English. Other languages written with Latin letters can drift. Scripts in other alphabets scroll at a steady pace, and so can any script if you prefer that.
+Voice following works best in English. Other languages written with Latin letters can drift. Scripts in other writing systems scroll at a steady pace, and so can any script if you prefer that.
 
 ## Controls
 
@@ -53,14 +53,13 @@ Voice following works best in English. Other languages written with Latin letter
 
 Text in `[square brackets]` is a cue: it is shown but not read or counted. `[pause]` holds a steady scroll for one second.
 
-## What it runs and what it sends
+## What it sends
 
 - **Your voice stays on your device.** The page compares the sound with your script as you read. It does not record, keep or send the sound.
-- **Your script goes to teleprompter.here when the panel opens.** The plugin's server, `https://teleprompter.here/mcp`, counts the words and returns the script to the panel. It does not store or log the text. It needs no account.
-- **In a browser, your script stays in the browser.** It travels in the part of the link after the `#`, which browsers don't send to websites. The link holds the whole script, so share it only with people who may read it.
-- **Two small Python scripts** run on your computer when your assistant has a terminal. `script_time.py` counts words and time. `open_reader.py` opens the teleprompter in your browser. They need Python 3.9 or newer and install nothing.
+- **Your script goes to teleprompter.here when the panel opens or a script is timed.** The plugin's server, `https://teleprompter.here/mcp`, counts the words and returns the result. It does not store or log the text. It needs no account.
+- **In a browser, your script stays in the browser.** It travels in the part of the link after the `#`, which browsers don't send to websites. The link holds the whole script, so share it only with people who may read it. You can also paste a script at [teleprompter.here/read](https://teleprompter.here/read).
 
-The plugin collects nothing else. Your assistant handles your conversation under its own terms.
+The plugin installs no programs on your computer and collects nothing else. Your assistant handles your conversation under its own terms.
 
 ## If something doesn't work
 
@@ -68,7 +67,7 @@ The plugin collects nothing else. Your assistant handles your conversation under
 - **"The microphone is blocked for this page."** Allow the microphone in your browser's address bar, then try again.
 - **"I can't hear you yet."** Check that the right microphone is selected and not muted.
 - **It lost your place.** Tap the word you are on.
-- **"python3: command not found."** Install Python from python.org and try again.
+- **Nothing opens from a terminal.** Paste your script at [teleprompter.here/read](https://teleprompter.here/read).
 
 ## Help
 

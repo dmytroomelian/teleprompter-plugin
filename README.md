@@ -20,6 +20,10 @@ codex plugin marketplace add dmytroomelian/teleprompter-plugin
 codex plugin add teleprompter-here@teleprompter-here
 ```
 
+## OpenAI package
+
+`sh openai/pack.sh teleprompter-here.zip` builds the ZIP for OpenAI's plugin directory from the same skills.
+
 ## Test
 
 ```

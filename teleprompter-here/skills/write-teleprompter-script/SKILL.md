@@ -29,17 +29,11 @@ Use only facts from the user or from sources they asked you to use. Never invent
 
 ## Measure it
 
-Don't estimate the length by eye. Save the script to a text file in a temporary location and run the timer in this skill's folder:
-
-```
-python3 scripts/script_time.py script.txt --wpm 140 --target 60
-```
-
-`--target` is in seconds. Leave it out when there is no target. The timer prints the word count, the time, and how many words to cut or add.
+Don't estimate the length by eye. Call the `measure_script` tool with the script, the pace as `words_per_minute`, and `target_seconds` if there is a target. It returns the word count, the time, and how many words to cut or add.
 
 If the script is more than 5 percent away from the target, revise it and measure again. To shorten, cut whole ideas before you trim words. To lengthen, add detail from the source and never pad. Stop after three rounds and say how close it is.
 
-If you can't run Python, count the words yourself, divide by the pace, and say the time is an estimate.
+If the tool isn't available, count the words yourself, divide by the pace, and say the time is an estimate.
 
 When the user only wants to know how long their script takes, measure it and answer. Don't rewrite it.
 
