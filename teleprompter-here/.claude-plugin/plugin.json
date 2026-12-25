@@ -20,5 +20,9 @@
     "rehearse"
   ],
   "privacyPolicyUrl": "https://teleprompter.here/privacy",
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "repository": "https://github.com/dmytroomelian/teleprompter-plugin",
+  "supportUrl": "https://teleprompter.here/support",
+  "termsOfServiceUrl": "https://teleprompter.here/terms",
+  "documentationUrl": "https://github.com/dmytroomelian/teleprompter-plugin/blob/main/teleprompter-here/README.md"
 }
