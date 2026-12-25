@@ -1,0 +1,23 @@
+{
+  "name": "teleprompter-here",
+  "displayName": "Teleprompter.here",
+  "version": "1.0.0",
+  "description": "A teleprompter that follows your voice. Write a script, fit it to a time, then read it aloud while the text keeps pace and waits when you pause.",
+  "author": {
+    "name": "Teleprompter.here",
+    "email": "support@teleprompter.here",
+    "url": "https://teleprompter.here"
+  },
+  "homepage": "https://teleprompter.here",
+  "license": "MIT",
+  "keywords": [
+    "teleprompter",
+    "voice",
+    "script",
+    "speech",
+    "video",
+    "presentation",
+    "rehearse"
+  ],
+  "privacyPolicyUrl": "https://teleprompter.here/privacy"
+}

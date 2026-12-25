@@ -1,0 +1,17 @@
+{
+  "name": "teleprompter-here",
+  "description": "A teleprompter that follows your voice.",
+  "owner": {
+    "name": "Teleprompter.here",
+    "email": "support@teleprompter.here",
+    "url": "https://teleprompter.here"
+  },
+  "plugins": [
+    {
+      "name": "teleprompter-here",
+      "source": "./teleprompter-here",
+      "description": "A teleprompter that follows your voice. Write a script, fit it to a time, then read it aloud while the text keeps pace and waits when you pause.",
+      "category": "productivity"
+    }
+  ]
+}

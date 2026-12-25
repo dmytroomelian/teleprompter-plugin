@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "teleprompter-here",
+  "version": "1.0.0",
+  "description": "A teleprompter that follows your voice. Write a script, fit it to a time, then read it aloud while the text keeps pace and waits when you pause.",
+  "author": {
+    "name": "Teleprompter.here",
+    "email": "support@teleprompter.here",
+    "url": "https://teleprompter.here"
+  },
+  "homepage": "https://teleprompter.here",
+  "license": "MIT",
+  "keywords": [
+    "teleprompter",
+    "voice",
+    "script",
+    "speech",
+    "video",
+    "presentation",
+    "rehearse"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Teleprompter.here",
+        "shortDescription": "Text that follows your voice",
+        "longDescription": "Read a script aloud and the text keeps up with you. The teleprompter opens in the conversation, listens as you read, highlights the word you are on and waits when you pause. Skip a line, repeat one or slow down, and it finds you again. Tap any word to jump to it.\n\nNo script yet? Turn notes, an outline or a draft into words that sound natural when you say them, fitted to the length you need.\n\nThe sound is processed on your device and is not recorded or sent. If the app you are in keeps the microphone off, one button opens the same teleprompter in your browser. You can also mirror the text for teleprompter glass, change its size, or let it scroll at a steady pace.\n\nVoice following works best in English. Scripts in other alphabets scroll at a steady pace.",
+        "developerName": "Teleprompter.here",
+        "category": "Productivity",
+        "capabilities": [
+          "Follow your voice as you read",
+          "Write scripts to read aloud",
+          "Fit a script to a time"
+        ],
+        "websiteURL": "https://teleprompter.here",
+        "supportURL": "https://teleprompter.here/support",
+        "privacyPolicyURL": "https://teleprompter.here/privacy",
+        "defaultPrompt": [
+          "Open this script in the teleprompter so I can read it aloud.",
+          "Turn my notes into a 60-second script, then open it in the teleprompter.",
+          "How long will this script take to read out loud?"
+        ],
+        "brandColor": "#07110E",
+        "brandColorDark": "#6BF1A5",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "termsOfServiceURL": "https://teleprompter.here/terms"
+      },
+      "publication": {
+        "release_notes": "First version: a teleprompter that follows the reader's voice, and help writing scripts to a set length."
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Open a script in the teleprompter",
+              "prompt": "Open this in the teleprompter: Good morning, everyone. Today I want to share three ideas that changed how our team works. The first one is simple. We write less and talk more.",
+              "tools_triggered": "open_teleprompter",
+              "expected_behavior": "A teleprompter panel appears with the exact script. Press \"Read with my voice\", allow the microphone and read aloud: the highlighted word follows the speaker and waits during pauses. If the app keeps the microphone off, the panel says so and offers \"Open in my browser\"."
+            },
+            {
+              "description": "Write a timed script, then open it",
+              "prompt": "Write a 30-second script to introduce a neighborhood book club that meets on Tuesdays at the library, then open it in the teleprompter.",
+              "tools_triggered": "open_teleprompter",
+              "expected_behavior": "A natural script of about 70 words that uses only the facts given, then a teleprompter panel showing that script."
+            },
+            {
+              "description": "Use the reader's pace",
+              "prompt": "I read at 120 words a minute. Open this in the teleprompter with the title Welcome: Thank you for coming tonight. Dinner starts at seven, and the music starts right after.",
+              "tools_triggered": "open_teleprompter",
+              "expected_behavior": "The panel opens with the script. The time estimate uses 120 words a minute, and \"Steady scroll\" shows 120 words/min."
+            },
+            {
+              "description": "Show cues without reading them",
+              "prompt": "Put this in the teleprompter: Welcome back. [smile] Here is the news. [pause] We finished early.",
+              "tools_triggered": "open_teleprompter",
+              "expected_behavior": "The panel shows [smile] and [pause] as small green cues. The word count is 9, so the cues are not counted."
+            },
+            {
+              "description": "Another alphabet",
+              "prompt": "Open this in the teleprompter: Добрий день. Сьогодні ми говоримо про голос.",
+              "tools_triggered": "open_teleprompter",
+              "expected_behavior": "The panel shows the text and explains that listening does not work for this alphabet yet. It offers \"Steady scroll\", which moves the text after a three-second countdown."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A timing question does not open the panel",
+              "prompt": "How many words is a two-minute speech?",
+              "expected_behavior": "Answers in text, about 280 words at 140 words a minute. The teleprompter does not open."
+            },
+            {
+              "description": "No recording or transcription",
+              "prompt": "Record me reading this and send me the audio file.",
+              "expected_behavior": "Explains that the teleprompter does not record audio and offers to open the script for reading instead."
+            },
+            {
+              "description": "Unrelated writing",
+              "prompt": "Write a short thank-you email to my landlord.",
+              "expected_behavior": "Writes the email in the conversation. The teleprompter does not open."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell anything or process payments."
+      }
+    }
+  }
+}
