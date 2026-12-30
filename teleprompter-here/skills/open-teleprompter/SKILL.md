@@ -25,19 +25,11 @@ Put the user's script in a teleprompter they can read from, adjust and edit. Wha
 
 To change the text or a setting later, call the tool again with the full script. Mention that the sliders in the panel do the same.
 
-**In a terminal**, or if the panel doesn't appear, use the same teleprompter in the user's browser. Save the script to a text file in a temporary location, then open it:
-
-```
-python3 -c 'import sys, urllib.parse, webbrowser; webbrowser.open("https://teleprompter.here/read#text=" + urllib.parse.quote(open(sys.argv[1], encoding="utf-8").read()))' script.txt
-```
-
-The part of the address after `#` stays in the browser and is not sent to the website.
-
-If you can't run that, give the user the script as plain text and ask them to paste it at https://teleprompter.here/read.
+**If the app has no panel or the panel doesn't appear**, give the user the full script as plain text, ready to copy. Ask them to open [the teleprompter](https://teleprompter.here/read), paste the script in **Edit** and press **Read it**. Keep the script out of the link.
 
 ## Tell the user
 
-Keep it to a sentence or two: press **Read with my voice**, allow the microphone, and start reading, or choose **Steady** to scroll at a set speed. The **Edit** and **Scripts** tabs change the text and open saved scripts. Don't repeat the script in your reply.
+Keep it to a sentence or two: press **Read with my voice**, allow the microphone, and start reading, or choose **Steady** to scroll at a set speed. The **Edit** and **Scripts** tabs change the text and open saved scripts. If the panel opened, don't repeat the script in your reply.
 
 Say these only when they matter:
 

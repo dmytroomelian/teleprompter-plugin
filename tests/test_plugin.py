@@ -1,12 +1,10 @@
 import json
 import re
 import subprocess
-import sys
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-from urllib.parse import unquote
 
 REPO = Path(__file__).resolve().parent.parent
 PLUGIN = REPO / "teleprompter-here"
@@ -38,17 +36,18 @@ class Plugin(unittest.TestCase):
                 self.assertIn(file.suffix, {".md", ".json", ".png", ""}, file)
                 self.assertFalse(file.read_bytes().startswith(b"#!"), file)
 
-    def test_the_terminal_command_builds_the_right_address(self):
+    def test_reader_fallback_uses_a_plain_link(self):
         text = (PLUGIN / "skills/open-teleprompter/SKILL.md").read_text(encoding="utf-8")
-        code = re.search(r"python3 -c '(.+)' script\.txt", text)[1].replace("webbrowser.open(", "print(")
-        script = "Héllo “you” & me #1?\n\n[pause]\n\n100% done: 你好"
-        with tempfile.TemporaryDirectory() as folder:
-            file = Path(folder) / "script.txt"
-            file.write_text(script, encoding="utf-8")
-            link = subprocess.run([sys.executable, "-c", code, str(file)], capture_output=True, encoding="utf-8", check=True).stdout.strip()
-        page, code = link.split("#text=")
-        self.assertEqual(page, "https://teleprompter.here/read")
-        self.assertEqual(unquote(code), script)
+        self.assertIn("[the teleprompter](https://teleprompter.here/read)", text)
+        self.assertIn("paste the script", text)
+        self.assertIn("Read it", text)
+        self.assertNotIn("#text=", text)
+
+    def test_directory_docs_have_no_shell_or_install_commands(self):
+        commands = re.compile(r"python3?\s+-c\b|/plugin install\b|(?:claude|codex) plugin (?:add|install|marketplace)\b")
+        for file in PLUGIN.rglob("*.md"):
+            with self.subTest(path=file):
+                self.assertNotRegex(file.read_text(encoding="utf-8"), commands)
 
     def test_openai_package(self):
         with tempfile.TemporaryDirectory() as folder:

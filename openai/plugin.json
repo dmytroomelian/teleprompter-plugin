@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "teleprompter-here",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A teleprompter in your chat. Read with your voice or at a set speed, adjust speed, text size and width, and edit and manage your scripts.",
   "author": {
     "name": "Teleprompter.here",
